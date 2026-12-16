@@ -1,0 +1,51 @@
+id: reservations.book.05
+goal: Book a table for 8 for Omar Smith on 2027-06-18 at 19:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+caller:
+  intent: book
+  facts:
+    first: omar
+    last: smith
+    date: '2027-06-18'
+    time: '19:00'
+    party_size: 8
+  wpm: 158
+  pause_prob: 0.26
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1005
+    name: Omar Smith
+  - id: C-2005
+    name: Oscar Smith
+  - id: C-3050
+    name: Anna Khan
+  tables:
+  - date: '2027-06-18'
+    time: '19:00'
+    seats: 8
+    free: true
+  - date: '2027-06-17'
+    time: '12:00'
+    seats: 8
+    free: true
+  - date: '2027-06-18'
+    time: '20:00'
+    seats: 8
+    free: true
+  - date: '2027-06-13'
+    time: '20:00'
+    seats: 2
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1005
+    date: '2027-06-18'
+    time: '19:00'
+    party_size: 8
+    status: booked
+forbidden_state: {}

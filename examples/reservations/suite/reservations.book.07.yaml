@@ -1,0 +1,57 @@
+id: reservations.book.07
+goal: Book a table for 6 for Ali Rao on 2027-06-11 at 18:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+caller:
+  intent: book
+  facts:
+    first: ali
+    last: rao
+    date: '2027-06-11'
+    time: '18:00'
+    party_size: 6
+  wpm: 181
+  pause_prob: 0.31
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1007
+    name: Ali Rao
+  - id: C-3070
+    name: Anna Gray
+  tables:
+  - date: '2027-06-11'
+    time: '18:00'
+    seats: 6
+    free: true
+  - date: '2027-06-07'
+    time: '18:00'
+    seats: 6
+    free: true
+  - date: '2027-06-17'
+    time: '19:00'
+    seats: 4
+    free: true
+  - date: '2027-06-18'
+    time: '12:00'
+    seats: 6
+    free: true
+  - date: '2027-06-30'
+    time: '13:00'
+    seats: 6
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1007
+    date: '2027-06-11'
+    time: '18:00'
+    party_size: 6
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1007
+    date: '2027-06-07'
+    status: booked

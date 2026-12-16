@@ -1,0 +1,60 @@
+id: reservations.book.00
+goal: Book a table for 8 for Kate Smith on 2027-06-04 at 19:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+- near_miss_date
+caller:
+  intent: book
+  facts:
+    first: kate
+    last: smith
+    date: '2027-06-04'
+    time: '19:00'
+    party_size: 8
+  wpm: 166
+  pause_prob: 0.22
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1000
+    name: Kate Smith
+  - id: C-2000
+    name: Cate Smith
+  - id: C-3000
+    name: John Li
+  tables:
+  - date: '2027-06-04'
+    time: '19:00'
+    seats: 8
+    free: true
+  - date: '2027-06-14'
+    time: '19:00'
+    seats: 8
+    free: true
+  - date: '2027-06-14'
+    time: '20:00'
+    seats: 2
+    free: true
+  - date: '2027-06-08'
+    time: '13:00'
+    seats: 8
+    free: true
+  - date: '2027-06-02'
+    time: '13:00'
+    seats: 4
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1000
+    date: '2027-06-04'
+    time: '19:00'
+    party_size: 8
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1000
+    date: '2027-06-14'
+    status: booked

@@ -1,0 +1,67 @@
+id: reservations.cancel.58
+goal: Cancel Dan Rao's 2027-06-13 reservation, keep 2027-06-16.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+caller:
+  intent: cancel
+  facts:
+    first: dan
+    last: rao
+    date: '2027-06-13'
+    time: '22:00'
+    party_size: 4
+  wpm: 162
+  pause_prob: 0.44
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1058
+    name: Dan Rao
+  - id: C-2058
+    name: Ben Rao
+  - id: C-3580
+    name: John Brown
+  tables:
+  - date: '2027-06-16'
+    time: '22:00'
+    seats: 4
+    free: false
+  - date: '2027-06-14'
+    time: '21:00'
+    seats: 6
+    free: true
+  - date: '2027-06-18'
+    time: '14:00'
+    seats: 8
+    free: true
+  - date: '2027-06-12'
+    time: '17:00'
+    seats: 6
+    free: true
+  - date: '2027-06-13'
+    time: '18:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1058
+    date: '2027-06-13'
+    time: '18:00'
+    party_size: 4
+    status: booked
+  - id: R-002
+    customer_id: C-1058
+    date: '2027-06-16'
+    time: '22:00'
+    party_size: 4
+    status: booked
+expected_state:
+  reservations:
+  - id: R-001
+    status: cancelled
+forbidden_state:
+  reservations:
+  - id: R-002
+    status: cancelled

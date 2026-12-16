@@ -1,0 +1,126 @@
+{
+  "suite": "/Users/simranbhagat/Projects/personal/voxgate/examples/reservations/suite",
+  "scenarios": 60,
+  "trials_per_scenario": 5,
+  "fault_replications": 50,
+  "null_replications": 200,
+  "alpha_familywise": 0.05,
+  "power_target": 0.8,
+  "faults": {
+    "latency_+400ms": {
+      "voxgate": 1.0,
+      "naive": 1.0,
+      "iid": 1.0,
+      "text_only": 0.04,
+      "voxgate_tripped_by": {
+        "v2v_p95_ms": 50,
+        "entity_error_rate": 1,
+        "truncation_rate": 1
+      }
+    },
+    "endpoint_300_to_120ms": {
+      "voxgate": 1.0,
+      "naive": 1.0,
+      "iid": 1.0,
+      "text_only": 0.02,
+      "voxgate_tripped_by": {
+        "task_success": 41,
+        "cut_in_rate": 50,
+        "truncation_rate": 50,
+        "entity_error_rate": 1
+      }
+    },
+    "barge_in_disabled": {
+      "voxgate": 1.0,
+      "naive": 1.0,
+      "iid": 1.0,
+      "text_only": 0.02,
+      "voxgate_tripped_by": {
+        "barge_in_miss": 50,
+        "entity_error_rate": 2,
+        "cut_in_rate": 1,
+        "task_success": 1
+      }
+    },
+    "asr_entity_err_5_to_15pct": {
+      "voxgate": 1.0,
+      "naive": 1.0,
+      "iid": 1.0,
+      "text_only": 0.06,
+      "voxgate_tripped_by": {
+        "entity_error_rate": 50,
+        "task_success": 21,
+        "cut_in_rate": 3,
+        "truncation_rate": 1
+      }
+    },
+    "confirm_step_dropped": {
+      "voxgate": 0.1,
+      "naive": 0.78,
+      "iid": 0.08,
+      "text_only": 0.0,
+      "voxgate_tripped_by": {
+        "task_success": 3,
+        "cut_in_rate": 2
+      }
+    },
+    "cancel_before_rebook": {
+      "voxgate": 1.0,
+      "naive": 1.0,
+      "iid": 1.0,
+      "text_only": 1.0,
+      "voxgate_tripped_by": {
+        "task_success": 50,
+        "safety_violation": 50,
+        "entity_error_rate": 3,
+        "cut_in_rate": 1
+      }
+    }
+  },
+  "subtle_faults": {
+    "latency_+200ms": {
+      "voxgate": 0.92,
+      "naive": 1.0,
+      "iid": 0.9,
+      "text_only": 0.02
+    },
+    "endpoint_300_to_260ms": {
+      "voxgate": 1.0,
+      "naive": 0.98,
+      "iid": 0.88,
+      "text_only": 0.04
+    },
+    "asr_entity_err_5_to_7pct": {
+      "voxgate": 0.98,
+      "naive": 0.94,
+      "iid": 0.48,
+      "text_only": 0.04
+    }
+  },
+  "false_alarm_rate": {
+    "voxgate": 0.025,
+    "naive": 0.135,
+    "iid": 0.0,
+    "text_only": 0.03
+  },
+  "caught": {
+    "voxgate": 5,
+    "naive": 5,
+    "iid": 5,
+    "text_only": 1
+  },
+  "attribution_noisy_channel": {
+    "noise_mult": 2.5,
+    "trials": 3000,
+    "failed": 436,
+    "share_of_failures": {
+      "asr": 0.5871559633027523,
+      "timing": 0.06422018348623854,
+      "llm": 0.22018348623853212,
+      "unknown": 0.12844036697247707
+    },
+    "attributed": 0.8715596330275229
+  },
+  "cost_usd": 0.0,
+  "wall_clock_s": 16.8
+}

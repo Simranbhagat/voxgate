@@ -1,0 +1,75 @@
+id: reservations.change.45
+goal: Move Alan Li's reservation to 2027-06-10 20:00, 6 people.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+- near_miss_date
+caller:
+  intent: change
+  facts:
+    first: alan
+    last: li
+    date: '2027-06-10'
+    time: '20:00'
+    party_size: 6
+  wpm: 167
+  pause_prob: 0.26
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1045
+    name: Alan Li
+  - id: C-2045
+    name: Allen Li
+  - id: C-3450
+    name: Omar Shaw
+  - id: C-3451
+    name: Maria Reid
+  - id: C-3452
+    name: Sara Smith
+  tables:
+  - date: '2027-06-10'
+    time: '20:00'
+    seats: 6
+    free: true
+  - date: '2027-06-20'
+    time: '20:00'
+    seats: 6
+    free: true
+  - date: '2027-06-08'
+    time: '12:00'
+    seats: 2
+    free: true
+  - date: '2027-06-02'
+    time: '12:00'
+    seats: 6
+    free: true
+  - date: '2027-06-10'
+    time: '13:00'
+    seats: 6
+    free: true
+  - date: '2027-06-19'
+    time: '17:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1045
+    date: '2027-06-19'
+    time: '17:00'
+    party_size: 4
+    status: booked
+expected_state:
+  reservations:
+  - customer_id: C-1045
+    date: '2027-06-10'
+    time: '20:00'
+    party_size: 6
+    status: booked
+  - id: R-001
+    status: changed
+forbidden_state:
+  reservations:
+  - id: R-001
+    status: cancelled

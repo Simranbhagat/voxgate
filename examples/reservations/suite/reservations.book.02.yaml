@@ -1,0 +1,59 @@
+id: reservations.book.02
+goal: Book a table for 4 for Nina Khan on 2027-06-08 at 14:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+caller:
+  intent: book
+  facts:
+    first: nina
+    last: khan
+    date: '2027-06-08'
+    time: '14:00'
+    party_size: 4
+  wpm: 159
+  pause_prob: 0.49
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1002
+    name: Nina Khan
+  - id: C-3020
+    name: Omar Rao
+  - id: C-3021
+    name: Kate Clark
+  tables:
+  - date: '2027-06-08'
+    time: '14:00'
+    seats: 4
+    free: true
+  - date: '2027-06-18'
+    time: '14:00'
+    seats: 4
+    free: true
+  - date: '2027-06-15'
+    time: '18:00'
+    seats: 2
+    free: true
+  - date: '2027-06-04'
+    time: '22:00'
+    seats: 8
+    free: true
+  - date: '2027-06-06'
+    time: '19:00'
+    seats: 4
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1002
+    date: '2027-06-08'
+    time: '14:00'
+    party_size: 4
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1002
+    date: '2027-06-18'
+    status: booked

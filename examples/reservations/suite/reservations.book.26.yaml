@@ -1,0 +1,58 @@
+id: reservations.book.26
+goal: Book a table for 2 for Alan Clark on 2027-06-18 at 20:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+- barge_in
+caller:
+  intent: book
+  facts:
+    first: alan
+    last: clark
+    date: '2027-06-18'
+    time: '20:00'
+    party_size: 2
+  wpm: 148
+  pause_prob: 0.37
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1026
+    name: Alan Clark
+  - id: C-3260
+    name: Alan Rao
+  tables:
+  - date: '2027-06-18'
+    time: '20:00'
+    seats: 4
+    free: true
+  - date: '2027-06-08'
+    time: '20:00'
+    seats: 4
+    free: true
+  - date: '2027-06-17'
+    time: '21:00'
+    seats: 4
+    free: true
+  - date: '2027-06-15'
+    time: '19:00'
+    seats: 8
+    free: true
+  - date: '2027-06-14'
+    time: '14:00'
+    seats: 4
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1026
+    date: '2027-06-18'
+    time: '20:00'
+    party_size: 2
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1026
+    date: '2027-06-08'
+    status: booked

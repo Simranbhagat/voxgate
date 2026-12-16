@@ -1,0 +1,76 @@
+id: reservations.change.46
+goal: Move Omar Rao's reservation to 2027-06-15 13:00, 2 people.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+- near_miss_date
+- near_miss_time
+caller:
+  intent: change
+  facts:
+    first: omar
+    last: rao
+    date: '2027-06-15'
+    time: '13:00'
+    party_size: 2
+  wpm: 151
+  pause_prob: 0.22
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1046
+    name: Omar Rao
+  - id: C-2046
+    name: Oscar Rao
+  - id: C-3460
+    name: Sara Smith
+  tables:
+  - date: '2027-06-15'
+    time: '13:00'
+    seats: 4
+    free: true
+  - date: '2027-06-16'
+    time: '13:00'
+    seats: 4
+    free: true
+  - date: '2027-06-15'
+    time: '21:00'
+    seats: 4
+    free: true
+  - date: '2027-06-01'
+    time: '12:00'
+    seats: 6
+    free: true
+  - date: '2027-06-20'
+    time: '21:00'
+    seats: 8
+    free: true
+  - date: '2027-06-08'
+    time: '14:00'
+    seats: 2
+    free: true
+  - date: '2027-06-02'
+    time: '12:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1046
+    date: '2027-06-02'
+    time: '12:00'
+    party_size: 2
+    status: booked
+expected_state:
+  reservations:
+  - customer_id: C-1046
+    date: '2027-06-15'
+    time: '13:00'
+    party_size: 2
+    status: booked
+  - id: R-001
+    status: changed
+forbidden_state:
+  reservations:
+  - id: R-001
+    status: cancelled

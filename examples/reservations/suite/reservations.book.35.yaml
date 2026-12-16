@@ -1,0 +1,65 @@
+id: reservations.book.35
+goal: Book a table for 4 for Alan Smith on 2027-06-03 at 22:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+- near_miss_time
+- barge_in
+caller:
+  intent: book
+  facts:
+    first: alan
+    last: smith
+    date: '2027-06-03'
+    time: '22:00'
+    party_size: 4
+  wpm: 159
+  pause_prob: 0.5
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1035
+    name: Alan Smith
+  - id: C-3350
+    name: Kate Rao
+  - id: C-3351
+    name: Kate Chen
+  tables:
+  - date: '2027-06-03'
+    time: '22:00'
+    seats: 8
+    free: true
+  - date: '2027-06-01'
+    time: '22:00'
+    seats: 8
+    free: true
+  - date: '2027-06-03'
+    time: '14:00'
+    seats: 8
+    free: true
+  - date: '2027-06-02'
+    time: '21:00'
+    seats: 6
+    free: true
+  - date: '2027-06-06'
+    time: '20:00'
+    seats: 2
+    free: true
+  - date: '2027-06-03'
+    time: '18:00'
+    seats: 2
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1035
+    date: '2027-06-03'
+    time: '22:00'
+    party_size: 4
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1035
+    date: '2027-06-01'
+    status: booked

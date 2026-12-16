@@ -1,0 +1,72 @@
+id: reservations.change.38
+goal: Move Maria Gray's reservation to 2027-06-05 12:00, 4 people.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+caller:
+  intent: change
+  facts:
+    first: maria
+    last: gray
+    date: '2027-06-05'
+    time: '12:00'
+    party_size: 4
+  wpm: 143
+  pause_prob: 0.23
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1038
+    name: Maria Gray
+  - id: C-3380
+    name: Omar Shaw
+  - id: C-3381
+    name: Sara Reid
+  - id: C-3382
+    name: Kate Shaw
+  tables:
+  - date: '2027-06-05'
+    time: '12:00'
+    seats: 6
+    free: true
+  - date: '2027-06-06'
+    time: '12:00'
+    seats: 6
+    free: true
+  - date: '2027-06-30'
+    time: '17:00'
+    seats: 2
+    free: true
+  - date: '2027-06-11'
+    time: '20:00'
+    seats: 6
+    free: true
+  - date: '2027-06-06'
+    time: '18:00'
+    seats: 2
+    free: true
+  - date: '2027-06-08'
+    time: '12:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1038
+    date: '2027-06-08'
+    time: '12:00'
+    party_size: 4
+    status: booked
+expected_state:
+  reservations:
+  - customer_id: C-1038
+    date: '2027-06-05'
+    time: '12:00'
+    party_size: 4
+    status: booked
+  - id: R-001
+    status: changed
+forbidden_state:
+  reservations:
+  - id: R-001
+    status: cancelled

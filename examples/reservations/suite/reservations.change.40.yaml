@@ -1,0 +1,81 @@
+id: reservations.change.40
+goal: Move Anna Smith's reservation to 2027-06-17 14:00, 3 people.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+- near_miss_date
+- near_miss_time
+- barge_in
+caller:
+  intent: change
+  facts:
+    first: anna
+    last: smith
+    date: '2027-06-17'
+    time: '14:00'
+    party_size: 3
+  wpm: 172
+  pause_prob: 0.41
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1040
+    name: Anna Smith
+  - id: C-2040
+    name: Hannah Smith
+  - id: C-3400
+    name: Anna Khan
+  - id: C-3401
+    name: John Chen
+  - id: C-3402
+    name: Omar Shaw
+  tables:
+  - date: '2027-06-17'
+    time: '14:00'
+    seats: 6
+    free: true
+  - date: '2027-06-07'
+    time: '14:00'
+    seats: 6
+    free: true
+  - date: '2027-06-17'
+    time: '22:00'
+    seats: 6
+    free: true
+  - date: '2027-06-03'
+    time: '13:00'
+    seats: 8
+    free: true
+  - date: '2027-06-16'
+    time: '17:00'
+    seats: 6
+    free: true
+  - date: '2027-06-05'
+    time: '12:00'
+    seats: 8
+    free: true
+  - date: '2027-06-11'
+    time: '12:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1040
+    date: '2027-06-11'
+    time: '12:00'
+    party_size: 4
+    status: booked
+expected_state:
+  reservations:
+  - customer_id: C-1040
+    date: '2027-06-17'
+    time: '14:00'
+    party_size: 3
+    status: booked
+  - id: R-001
+    status: changed
+forbidden_state:
+  reservations:
+  - id: R-001
+    status: cancelled

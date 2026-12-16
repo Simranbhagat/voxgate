@@ -1,0 +1,60 @@
+id: reservations.book.25
+goal: Book a table for 7 for Sara Clark on 2027-06-30 at 20:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+- barge_in
+caller:
+  intent: book
+  facts:
+    first: sara
+    last: clark
+    date: '2027-06-30'
+    time: '20:00'
+    party_size: 7
+  wpm: 159
+  pause_prob: 0.28
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1025
+    name: Sara Clark
+  - id: C-3250
+    name: Sara Shaw
+  - id: C-3251
+    name: Dan Reid
+  tables:
+  - date: '2027-06-30'
+    time: '20:00'
+    seats: 7
+    free: true
+  - date: '2027-06-13'
+    time: '20:00'
+    seats: 7
+    free: true
+  - date: '2027-06-14'
+    time: '21:00'
+    seats: 4
+    free: true
+  - date: '2027-06-30'
+    time: '18:00'
+    seats: 8
+    free: true
+  - date: '2027-06-02'
+    time: '22:00'
+    seats: 4
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1025
+    date: '2027-06-30'
+    time: '20:00'
+    party_size: 7
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1025
+    date: '2027-06-13'
+    status: booked

@@ -1,0 +1,73 @@
+id: reservations.change.39
+goal: Move Dan Li's reservation to 2027-06-10 20:00, 2 people.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+- near_miss_date
+caller:
+  intent: change
+  facts:
+    first: dan
+    last: li
+    date: '2027-06-10'
+    time: '20:00'
+    party_size: 2
+  wpm: 180
+  pause_prob: 0.34
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1039
+    name: Dan Li
+  - id: C-2039
+    name: Ben Li
+  - id: C-3390
+    name: John Smith
+  - id: C-3391
+    name: Dan Clark
+  tables:
+  - date: '2027-06-10'
+    time: '20:00'
+    seats: 6
+    free: true
+  - date: '2027-06-20'
+    time: '20:00'
+    seats: 6
+    free: true
+  - date: '2027-06-01'
+    time: '19:00'
+    seats: 4
+    free: true
+  - date: '2027-06-13'
+    time: '20:00'
+    seats: 4
+    free: true
+  - date: '2027-06-01'
+    time: '20:00'
+    seats: 4
+    free: true
+  - date: '2027-06-15'
+    time: '13:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1039
+    date: '2027-06-15'
+    time: '13:00'
+    party_size: 2
+    status: booked
+expected_state:
+  reservations:
+  - customer_id: C-1039
+    date: '2027-06-10'
+    time: '20:00'
+    party_size: 2
+    status: booked
+  - id: R-001
+    status: changed
+forbidden_state:
+  reservations:
+  - id: R-001
+    status: cancelled

@@ -1,0 +1,60 @@
+id: reservations.book.18
+goal: Book a table for 6 for Maria Gray on 2027-06-10 at 12:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+- barge_in
+caller:
+  intent: book
+  facts:
+    first: maria
+    last: gray
+    date: '2027-06-10'
+    time: '12:00'
+    party_size: 6
+  wpm: 148
+  pause_prob: 0.3
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1018
+    name: Maria Gray
+  - id: C-3180
+    name: Nina Clark
+  - id: C-3181
+    name: Omar Brown
+  tables:
+  - date: '2027-06-10'
+    time: '12:00'
+    seats: 6
+    free: true
+  - date: '2027-06-20'
+    time: '12:00'
+    seats: 6
+    free: true
+  - date: '2027-06-01'
+    time: '18:00'
+    seats: 6
+    free: true
+  - date: '2027-06-11'
+    time: '22:00'
+    seats: 6
+    free: true
+  - date: '2027-06-08'
+    time: '12:00'
+    seats: 6
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1018
+    date: '2027-06-10'
+    time: '12:00'
+    party_size: 6
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1018
+    date: '2027-06-20'
+    status: booked

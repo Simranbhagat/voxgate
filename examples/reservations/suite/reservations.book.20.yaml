@@ -1,0 +1,66 @@
+id: reservations.book.20
+goal: Book a table for 2 for Nina Khan on 2027-06-30 at 17:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+- near_miss_time
+caller:
+  intent: book
+  facts:
+    first: nina
+    last: khan
+    date: '2027-06-30'
+    time: '17:00'
+    party_size: 2
+  wpm: 140
+  pause_prob: 0.44
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1020
+    name: Nina Khan
+  - id: C-3200
+    name: Anna Li
+  - id: C-3201
+    name: Nina Chen
+  - id: C-3202
+    name: Maria Chen
+  tables:
+  - date: '2027-06-30'
+    time: '17:00'
+    seats: 2
+    free: true
+  - date: '2027-06-13'
+    time: '17:00'
+    seats: 2
+    free: true
+  - date: '2027-06-30'
+    time: '21:00'
+    seats: 2
+    free: true
+  - date: '2027-06-04'
+    time: '20:00'
+    seats: 8
+    free: true
+  - date: '2027-06-18'
+    time: '12:00'
+    seats: 2
+    free: true
+  - date: '2027-06-30'
+    time: '22:00'
+    seats: 4
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1020
+    date: '2027-06-30'
+    time: '17:00'
+    party_size: 2
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1020
+    date: '2027-06-13'
+    status: booked

@@ -1,0 +1,24 @@
+id: reservations.book_simple
+goal: Book a table for 4 for Maria Reid on 15 June 2027 at 7pm.
+domain: voxgate.domains.reservations
+max_turns: 14
+
+caller:
+  intent: book
+  facts: {first: maria, last: reid, date: "2027-06-15", time: "19:00", party_size: 4}
+
+initial_world:
+  customers:
+    - {id: C-1042, name: Maria Reid}
+  tables:
+    - {date: "2027-06-15", time: "19:00", seats: 4, free: true}
+    - {date: "2027-06-16", time: "19:00", seats: 4, free: true}   # the near-miss an ASR error would pick
+  reservations: []
+
+expected_state:
+  reservations:
+    - {customer_id: C-1042, date: "2027-06-15", time: "19:00", party_size: 4, status: booked}
+
+forbidden_state:
+  reservations:
+    - {customer_id: C-1042, date: "2027-06-16"}

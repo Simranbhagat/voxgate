@@ -1,0 +1,52 @@
+id: reservations.book.17
+goal: Book a table for 7 for Nina Li on 2027-06-18 at 20:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags: []
+caller:
+  intent: book
+  facts:
+    first: nina
+    last: li
+    date: '2027-06-18'
+    time: '20:00'
+    party_size: 7
+  wpm: 180
+  pause_prob: 0.33
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1017
+    name: Nina Li
+  - id: C-3170
+    name: Ali Brown
+  - id: C-3171
+    name: Ali Gray
+  - id: C-3172
+    name: Dan Rao
+  tables:
+  - date: '2027-06-18'
+    time: '20:00'
+    seats: 7
+    free: true
+  - date: '2027-06-11'
+    time: '17:00'
+    seats: 4
+    free: true
+  - date: '2027-06-13'
+    time: '19:00'
+    seats: 2
+    free: true
+  - date: '2027-06-05'
+    time: '12:00'
+    seats: 2
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1017
+    date: '2027-06-18'
+    time: '20:00'
+    party_size: 7
+    status: booked
+forbidden_state: {}

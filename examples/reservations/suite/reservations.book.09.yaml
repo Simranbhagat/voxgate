@@ -1,0 +1,61 @@
+id: reservations.book.09
+goal: Book a table for 3 for Sara Rao on 2027-06-07 at 21:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+caller:
+  intent: book
+  facts:
+    first: sara
+    last: rao
+    date: '2027-06-07'
+    time: '21:00'
+    party_size: 3
+  wpm: 161
+  pause_prob: 0.4
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1009
+    name: Sara Rao
+  - id: C-3090
+    name: Maria Rao
+  - id: C-3091
+    name: Kate Gray
+  - id: C-3092
+    name: John Khan
+  tables:
+  - date: '2027-06-07'
+    time: '21:00'
+    seats: 8
+    free: true
+  - date: '2027-06-11'
+    time: '21:00'
+    seats: 8
+    free: true
+  - date: '2027-06-13'
+    time: '21:00'
+    seats: 8
+    free: true
+  - date: '2027-06-03'
+    time: '14:00'
+    seats: 4
+    free: true
+  - date: '2027-06-05'
+    time: '12:00'
+    seats: 4
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1009
+    date: '2027-06-07'
+    time: '21:00'
+    party_size: 3
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1009
+    date: '2027-06-11'
+    status: booked

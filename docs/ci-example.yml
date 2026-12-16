@@ -1,0 +1,21 @@
+# Example: gate a voice agent's pull requests with voxgate (copy into .github/workflows/).
+# Runs the suite against the PR's agent and against main's, and fails the PR on a
+# statistically significant regression. The markdown summary is posted to the job page.
+name: voxgate
+on: pull_request
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install "voxgate[ws]"
+      # Start main's agent and the PR's agent (your own scripts), e.g. on ports 9001 and 9002.
+      - run: ./scripts/start-agent.sh origin/main 9001 & ./scripts/start-agent.sh HEAD 9002 &
+      - run: >
+          voxgate compare --suite tests/voice_suite
+          --base-agent ws://127.0.0.1:9001 --cand-agent ws://127.0.0.1:9002
+          --workers 8 --gate voxgate-gate.yaml --summary voxgate.md
+      - if: always()
+        run: cat voxgate.md >> "$GITHUB_STEP_SUMMARY"

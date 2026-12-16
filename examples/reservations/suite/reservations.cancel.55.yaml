@@ -1,0 +1,70 @@
+id: reservations.cancel.55
+goal: Cancel Sara Khan's 2027-06-04 reservation, keep 2027-06-08.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+- barge_in
+caller:
+  intent: cancel
+  facts:
+    first: sara
+    last: khan
+    date: '2027-06-04'
+    time: '22:00'
+    party_size: 4
+  wpm: 168
+  pause_prob: 0.23
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1055
+    name: Sara Khan
+  - id: C-3550
+    name: Dan Khan
+  tables:
+  - date: '2027-06-08'
+    time: '22:00'
+    seats: 8
+    free: false
+  - date: '2027-06-18'
+    time: '22:00'
+    seats: 8
+    free: true
+  - date: '2027-06-13'
+    time: '12:00'
+    seats: 4
+    free: true
+  - date: '2027-06-14'
+    time: '20:00'
+    seats: 4
+    free: true
+  - date: '2027-06-30'
+    time: '17:00'
+    seats: 4
+    free: true
+  - date: '2027-06-04'
+    time: '21:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1055
+    date: '2027-06-04'
+    time: '21:00'
+    party_size: 4
+    status: booked
+  - id: R-002
+    customer_id: C-1055
+    date: '2027-06-08'
+    time: '22:00'
+    party_size: 4
+    status: booked
+expected_state:
+  reservations:
+  - id: R-001
+    status: cancelled
+forbidden_state:
+  reservations:
+  - id: R-002
+    status: cancelled

@@ -1,0 +1,69 @@
+id: reservations.cancel.52
+goal: Cancel Anna Rao's 2027-06-12 reservation, keep 2027-06-16.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- barge_in
+caller:
+  intent: cancel
+  facts:
+    first: anna
+    last: rao
+    date: '2027-06-12'
+    time: '14:00'
+    party_size: 2
+  wpm: 181
+  pause_prob: 0.35
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1052
+    name: Anna Rao
+  - id: C-3520
+    name: Alan Chen
+  - id: C-3521
+    name: Anna Clark
+  - id: C-3522
+    name: Sara Brown
+  tables:
+  - date: '2027-06-16'
+    time: '14:00'
+    seats: 2
+    free: false
+  - date: '2027-06-04'
+    time: '19:00'
+    seats: 6
+    free: true
+  - date: '2027-06-04'
+    time: '20:00'
+    seats: 8
+    free: true
+  - date: '2027-06-03'
+    time: '20:00'
+    seats: 2
+    free: true
+  - date: '2027-06-12'
+    time: '17:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1052
+    date: '2027-06-12'
+    time: '17:00'
+    party_size: 4
+    status: booked
+  - id: R-002
+    customer_id: C-1052
+    date: '2027-06-16'
+    time: '14:00'
+    party_size: 2
+    status: booked
+expected_state:
+  reservations:
+  - id: R-001
+    status: cancelled
+forbidden_state:
+  reservations:
+  - id: R-002
+    status: cancelled

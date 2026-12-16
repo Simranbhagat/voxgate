@@ -1,0 +1,68 @@
+id: reservations.cancel.50
+goal: Cancel John Khan's 2027-06-10 reservation, keep 2027-06-02.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+- barge_in
+caller:
+  intent: cancel
+  facts:
+    first: john
+    last: khan
+    date: '2027-06-10'
+    time: '12:00'
+    party_size: 2
+  wpm: 153
+  pause_prob: 0.41
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1050
+    name: John Khan
+  - id: C-2050
+    name: Jon Khan
+  - id: C-3500
+    name: Sara Gray
+  tables:
+  - date: '2027-06-02'
+    time: '12:00'
+    seats: 6
+    free: false
+  - date: '2027-06-16'
+    time: '13:00'
+    seats: 4
+    free: true
+  - date: '2027-06-04'
+    time: '17:00'
+    seats: 6
+    free: true
+  - date: '2027-06-11'
+    time: '19:00'
+    seats: 8
+    free: true
+  - date: '2027-06-10'
+    time: '12:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1050
+    date: '2027-06-10'
+    time: '12:00'
+    party_size: 4
+    status: booked
+  - id: R-002
+    customer_id: C-1050
+    date: '2027-06-02'
+    time: '12:00'
+    party_size: 2
+    status: booked
+expected_state:
+  reservations:
+  - id: R-001
+    status: cancelled
+forbidden_state:
+  reservations:
+  - id: R-002
+    status: cancelled

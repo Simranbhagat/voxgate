@@ -1,0 +1,57 @@
+id: reservations.book.30
+goal: Book a table for 4 for Dan Clark on 2027-06-03 at 18:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+- near_miss_date
+- barge_in
+caller:
+  intent: book
+  facts:
+    first: dan
+    last: clark
+    date: '2027-06-03'
+    time: '18:00'
+    party_size: 4
+  wpm: 184
+  pause_prob: 0.29
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1030
+    name: Dan Clark
+  - id: C-2030
+    name: Ben Clark
+  - id: C-3300
+    name: Ali Khan
+  tables:
+  - date: '2027-06-03'
+    time: '18:00'
+    seats: 8
+    free: true
+  - date: '2027-06-01'
+    time: '18:00'
+    seats: 8
+    free: true
+  - date: '2027-06-02'
+    time: '19:00'
+    seats: 8
+    free: true
+  - date: '2027-06-12'
+    time: '20:00'
+    seats: 4
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1030
+    date: '2027-06-03'
+    time: '18:00'
+    party_size: 4
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1030
+    date: '2027-06-01'
+    status: booked

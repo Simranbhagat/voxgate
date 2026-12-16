@@ -1,0 +1,53 @@
+id: reservations.book.08
+goal: Book a table for 7 for Sara Li on 2027-06-08 at 17:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- barge_in
+caller:
+  intent: book
+  facts:
+    first: sara
+    last: li
+    date: '2027-06-08'
+    time: '17:00'
+    party_size: 7
+  wpm: 150
+  pause_prob: 0.26
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1008
+    name: Sara Li
+  - id: C-3080
+    name: Kate Brown
+  - id: C-3081
+    name: Omar Brown
+  - id: C-3082
+    name: Sara Khan
+  tables:
+  - date: '2027-06-08'
+    time: '17:00'
+    seats: 8
+    free: true
+  - date: '2027-06-09'
+    time: '21:00'
+    seats: 6
+    free: true
+  - date: '2027-06-07'
+    time: '19:00'
+    seats: 8
+    free: true
+  - date: '2027-06-12'
+    time: '19:00'
+    seats: 2
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1008
+    date: '2027-06-08'
+    time: '17:00'
+    party_size: 7
+    status: booked
+forbidden_state: {}

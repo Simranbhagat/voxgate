@@ -1,0 +1,60 @@
+id: reservations.book.03
+goal: Book a table for 2 for John Li on 2027-06-19 at 21:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+- barge_in
+caller:
+  intent: book
+  facts:
+    first: john
+    last: li
+    date: '2027-06-19'
+    time: '21:00'
+    party_size: 2
+  wpm: 145
+  pause_prob: 0.22
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1003
+    name: John Li
+  - id: C-3030
+    name: Kate Shaw
+  - id: C-3031
+    name: Omar Rao
+  tables:
+  - date: '2027-06-19'
+    time: '21:00'
+    seats: 2
+    free: true
+  - date: '2027-06-09'
+    time: '21:00'
+    seats: 2
+    free: true
+  - date: '2027-06-02'
+    time: '18:00'
+    seats: 8
+    free: true
+  - date: '2027-06-10'
+    time: '20:00'
+    seats: 6
+    free: true
+  - date: '2027-06-01'
+    time: '21:00'
+    seats: 6
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1003
+    date: '2027-06-19'
+    time: '21:00'
+    party_size: 2
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1003
+    date: '2027-06-09'
+    status: booked

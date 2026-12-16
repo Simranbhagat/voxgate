@@ -1,0 +1,56 @@
+id: reservations.book.23
+goal: Book a table for 5 for John Smith on 2027-06-09 at 13:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_time
+- barge_in
+caller:
+  intent: book
+  facts:
+    first: john
+    last: smith
+    date: '2027-06-09'
+    time: '13:00'
+    party_size: 5
+  wpm: 154
+  pause_prob: 0.45
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1023
+    name: John Smith
+  - id: C-3230
+    name: Kate Smith
+  - id: C-3231
+    name: Omar Li
+  tables:
+  - date: '2027-06-09'
+    time: '13:00'
+    seats: 5
+    free: true
+  - date: '2027-06-09'
+    time: '21:00'
+    seats: 5
+    free: true
+  - date: '2027-06-01'
+    time: '14:00'
+    seats: 2
+    free: true
+  - date: '2027-06-16'
+    time: '21:00'
+    seats: 8
+    free: true
+  - date: '2027-06-10'
+    time: '14:00'
+    seats: 8
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1023
+    date: '2027-06-09'
+    time: '13:00'
+    party_size: 5
+    status: booked
+forbidden_state: {}

@@ -1,0 +1,50 @@
+id: reservations.book.11
+goal: Book a table for 6 for Kate Rao on 2027-06-17 at 12:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags: []
+caller:
+  intent: book
+  facts:
+    first: kate
+    last: rao
+    date: '2027-06-17'
+    time: '12:00'
+    party_size: 6
+  wpm: 145
+  pause_prob: 0.37
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1011
+    name: Kate Rao
+  - id: C-3110
+    name: Dan Li
+  - id: C-3111
+    name: Anna Li
+  tables:
+  - date: '2027-06-17'
+    time: '12:00'
+    seats: 6
+    free: true
+  - date: '2027-06-05'
+    time: '14:00'
+    seats: 4
+    free: true
+  - date: '2027-06-16'
+    time: '13:00'
+    seats: 2
+    free: true
+  - date: '2027-06-11'
+    time: '22:00'
+    seats: 8
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1011
+    date: '2027-06-17'
+    time: '12:00'
+    party_size: 6
+    status: booked
+forbidden_state: {}

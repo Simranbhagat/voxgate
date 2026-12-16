@@ -1,0 +1,60 @@
+id: reservations.book.15
+goal: Book a table for 5 for Anna Clark on 2027-06-17 at 21:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+- barge_in
+caller:
+  intent: book
+  facts:
+    first: anna
+    last: clark
+    date: '2027-06-17'
+    time: '21:00'
+    party_size: 5
+  wpm: 145
+  pause_prob: 0.2
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1015
+    name: Anna Clark
+  - id: C-3150
+    name: Alan Khan
+  - id: C-3151
+    name: Anna Li
+  tables:
+  - date: '2027-06-17'
+    time: '21:00'
+    seats: 5
+    free: true
+  - date: '2027-06-07'
+    time: '21:00'
+    seats: 5
+    free: true
+  - date: '2027-06-14'
+    time: '13:00'
+    seats: 6
+    free: true
+  - date: '2027-06-01'
+    time: '13:00'
+    seats: 6
+    free: true
+  - date: '2027-06-03'
+    time: '17:00'
+    seats: 2
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1015
+    date: '2027-06-17'
+    time: '21:00'
+    party_size: 5
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1015
+    date: '2027-06-07'
+    status: booked

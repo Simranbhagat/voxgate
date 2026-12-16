@@ -1,0 +1,51 @@
+id: reservations.book.12
+goal: Book a table for 2 for Sara Brown on 2027-06-18 at 12:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+caller:
+  intent: book
+  facts:
+    first: sara
+    last: brown
+    date: '2027-06-18'
+    time: '12:00'
+    party_size: 2
+  wpm: 180
+  pause_prob: 0.26
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1012
+    name: Sara Brown
+  - id: C-2012
+    name: Sarah Brown
+  - id: C-3120
+    name: Nina Rao
+  tables:
+  - date: '2027-06-18'
+    time: '12:00'
+    seats: 8
+    free: true
+  - date: '2027-06-17'
+    time: '22:00'
+    seats: 4
+    free: true
+  - date: '2027-06-09'
+    time: '21:00'
+    seats: 8
+    free: true
+  - date: '2027-06-17'
+    time: '17:00'
+    seats: 6
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1012
+    date: '2027-06-18'
+    time: '12:00'
+    party_size: 2
+    status: booked
+forbidden_state: {}

@@ -1,0 +1,55 @@
+id: reservations.book.13
+goal: Book a table for 4 for Ali Smith on 2027-06-14 at 13:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_time
+caller:
+  intent: book
+  facts:
+    first: ali
+    last: smith
+    date: '2027-06-14'
+    time: '13:00'
+    party_size: 4
+  wpm: 147
+  pause_prob: 0.4
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1013
+    name: Ali Smith
+  - id: C-3130
+    name: Ali Shaw
+  - id: C-3131
+    name: John Brown
+  tables:
+  - date: '2027-06-14'
+    time: '13:00'
+    seats: 6
+    free: true
+  - date: '2027-06-14'
+    time: '21:00'
+    seats: 6
+    free: true
+  - date: '2027-06-30'
+    time: '19:00'
+    seats: 4
+    free: true
+  - date: '2027-06-09'
+    time: '14:00'
+    seats: 8
+    free: true
+  - date: '2027-06-08'
+    time: '13:00'
+    seats: 8
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1013
+    date: '2027-06-14'
+    time: '13:00'
+    party_size: 4
+    status: booked
+forbidden_state: {}

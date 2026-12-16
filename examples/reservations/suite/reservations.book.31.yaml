@@ -1,0 +1,48 @@
+id: reservations.book.31
+goal: Book a table for 4 for Sara Brown on 2027-06-20 at 14:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_time
+- barge_in
+caller:
+  intent: book
+  facts:
+    first: sara
+    last: brown
+    date: '2027-06-20'
+    time: '14:00'
+    party_size: 4
+  wpm: 143
+  pause_prob: 0.32
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1031
+    name: Sara Brown
+  - id: C-3310
+    name: Alan Gray
+  - id: C-3311
+    name: Omar Rao
+  tables:
+  - date: '2027-06-20'
+    time: '14:00'
+    seats: 8
+    free: true
+  - date: '2027-06-20'
+    time: '22:00'
+    seats: 8
+    free: true
+  - date: '2027-06-02'
+    time: '17:00'
+    seats: 2
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1031
+    date: '2027-06-20'
+    time: '14:00'
+    party_size: 4
+    status: booked
+forbidden_state: {}

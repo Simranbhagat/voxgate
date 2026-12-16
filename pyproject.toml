@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voxgate"
+version = "0.3.0"
+description = "Voice-agent eval harness: simulated callers, exact metrics against known ground truth, statistical CI regression gating."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+keywords = ["voice-agent", "eval", "evaluation", "asr", "wer", "ci", "regression-testing"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = [
+  "pydantic>=2.7",
+  "numpy>=1.26",
+  "duckdb>=1.0",
+  "pyyaml>=6.0",
+  "typer>=0.12",
+  "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "ruff>=0.6", "websockets>=13"]
+judge = ["anthropic>=2.0"]
+ws = ["websockets>=13"]
+audio = ["faster-whisper>=1.0"]
+
+[project.scripts]
+voxgate = "voxgate.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voxgate"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples/reservations/suite" = "voxgate/suites/reservations"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/voxgate/cli.py" = ["B008"]  # typer's documented Option-in-default idiom

@@ -1,0 +1,76 @@
+id: reservations.cancel.57
+goal: Cancel Kate Li's 2027-06-08 reservation, keep 2027-06-20.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+- near_miss_date
+caller:
+  intent: cancel
+  facts:
+    first: kate
+    last: li
+    date: '2027-06-08'
+    time: '19:00'
+    party_size: 2
+  wpm: 164
+  pause_prob: 0.27
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1057
+    name: Kate Li
+  - id: C-2057
+    name: Cate Li
+  - id: C-3570
+    name: Ali Brown
+  - id: C-3571
+    name: Anna Khan
+  - id: C-3572
+    name: Nina Gray
+  tables:
+  - date: '2027-06-20'
+    time: '19:00'
+    seats: 6
+    free: false
+  - date: '2027-06-10'
+    time: '19:00'
+    seats: 6
+    free: true
+  - date: '2027-06-02'
+    time: '12:00'
+    seats: 2
+    free: true
+  - date: '2027-06-14'
+    time: '20:00'
+    seats: 6
+    free: true
+  - date: '2027-06-19'
+    time: '18:00'
+    seats: 2
+    free: true
+  - date: '2027-06-08'
+    time: '18:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1057
+    date: '2027-06-08'
+    time: '18:00'
+    party_size: 4
+    status: booked
+  - id: R-002
+    customer_id: C-1057
+    date: '2027-06-20'
+    time: '19:00'
+    party_size: 2
+    status: booked
+expected_state:
+  reservations:
+  - id: R-001
+    status: cancelled
+forbidden_state:
+  reservations:
+  - id: R-002
+    status: cancelled

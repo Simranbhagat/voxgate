@@ -1,0 +1,50 @@
+id: reservations.book.22
+goal: Book a table for 7 for John Brown on 2027-06-15 at 13:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags: []
+caller:
+  intent: book
+  facts:
+    first: john
+    last: brown
+    date: '2027-06-15'
+    time: '13:00'
+    party_size: 7
+  wpm: 182
+  pause_prob: 0.22
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1022
+    name: John Brown
+  - id: C-3220
+    name: Nina Clark
+  - id: C-3221
+    name: Ali Rao
+  tables:
+  - date: '2027-06-15'
+    time: '13:00'
+    seats: 7
+    free: true
+  - date: '2027-06-01'
+    time: '18:00'
+    seats: 8
+    free: true
+  - date: '2027-06-03'
+    time: '22:00'
+    seats: 8
+    free: true
+  - date: '2027-06-09'
+    time: '20:00'
+    seats: 4
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1022
+    date: '2027-06-15'
+    time: '13:00'
+    party_size: 7
+    status: booked
+forbidden_state: {}

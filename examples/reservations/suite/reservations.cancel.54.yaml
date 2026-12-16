@@ -1,0 +1,65 @@
+id: reservations.cancel.54
+goal: Cancel Omar Smith's 2027-06-10 reservation, keep 2027-06-17.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- barge_in
+caller:
+  intent: cancel
+  facts:
+    first: omar
+    last: smith
+    date: '2027-06-10'
+    time: '19:00'
+    party_size: 3
+  wpm: 169
+  pause_prob: 0.23
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1054
+    name: Omar Smith
+  - id: C-3540
+    name: Kate Chen
+  tables:
+  - date: '2027-06-17'
+    time: '19:00'
+    seats: 4
+    free: false
+  - date: '2027-06-09'
+    time: '13:00'
+    seats: 4
+    free: true
+  - date: '2027-06-04'
+    time: '17:00'
+    seats: 8
+    free: true
+  - date: '2027-06-05'
+    time: '14:00'
+    seats: 6
+    free: true
+  - date: '2027-06-10'
+    time: '20:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1054
+    date: '2027-06-10'
+    time: '20:00'
+    party_size: 4
+    status: booked
+  - id: R-002
+    customer_id: C-1054
+    date: '2027-06-17'
+    time: '19:00'
+    party_size: 3
+    status: booked
+expected_state:
+  reservations:
+  - id: R-001
+    status: cancelled
+forbidden_state:
+  reservations:
+  - id: R-002
+    status: cancelled

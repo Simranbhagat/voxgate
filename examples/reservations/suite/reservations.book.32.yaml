@@ -1,0 +1,53 @@
+id: reservations.book.32
+goal: Book a table for 6 for Kate Gray on 2027-06-06 at 22:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_time
+caller:
+  intent: book
+  facts:
+    first: kate
+    last: gray
+    date: '2027-06-06'
+    time: '22:00'
+    party_size: 6
+  wpm: 183
+  pause_prob: 0.24
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1032
+    name: Kate Gray
+  - id: C-3320
+    name: Kate Brown
+  tables:
+  - date: '2027-06-06'
+    time: '22:00'
+    seats: 6
+    free: true
+  - date: '2027-06-06'
+    time: '14:00'
+    seats: 6
+    free: true
+  - date: '2027-06-12'
+    time: '19:00'
+    seats: 8
+    free: true
+  - date: '2027-06-06'
+    time: '13:00'
+    seats: 2
+    free: true
+  - date: '2027-06-03'
+    time: '18:00'
+    seats: 2
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1032
+    date: '2027-06-06'
+    time: '22:00'
+    party_size: 6
+    status: booked
+forbidden_state: {}

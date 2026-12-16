@@ -1,0 +1,62 @@
+id: reservations.book.28
+goal: Book a table for 7 for Alan Reid on 2027-06-03 at 20:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+- near_miss_date
+caller:
+  intent: book
+  facts:
+    first: alan
+    last: reid
+    date: '2027-06-03'
+    time: '20:00'
+    party_size: 7
+  wpm: 142
+  pause_prob: 0.43
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1028
+    name: Alan Reid
+  - id: C-2028
+    name: Allen Reid
+  - id: C-3280
+    name: Ali Chen
+  - id: C-3281
+    name: Ali Reid
+  tables:
+  - date: '2027-06-03'
+    time: '20:00'
+    seats: 8
+    free: true
+  - date: '2027-06-01'
+    time: '20:00'
+    seats: 8
+    free: true
+  - date: '2027-06-04'
+    time: '17:00'
+    seats: 4
+    free: true
+  - date: '2027-06-05'
+    time: '22:00'
+    seats: 2
+    free: true
+  - date: '2027-06-30'
+    time: '21:00'
+    seats: 2
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1028
+    date: '2027-06-03'
+    time: '20:00'
+    party_size: 7
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1028
+    date: '2027-06-01'
+    status: booked

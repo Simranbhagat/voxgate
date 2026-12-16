@@ -1,0 +1,73 @@
+id: reservations.change.47
+goal: Move John Reid's reservation to 2027-06-30 22:00, 6 people.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+- barge_in
+caller:
+  intent: change
+  facts:
+    first: john
+    last: reid
+    date: '2027-06-30'
+    time: '22:00'
+    party_size: 6
+  wpm: 142
+  pause_prob: 0.3
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1047
+    name: John Reid
+  - id: C-3470
+    name: Sara Smith
+  - id: C-3471
+    name: Dan Brown
+  - id: C-3472
+    name: Nina Chen
+  tables:
+  - date: '2027-06-30'
+    time: '22:00'
+    seats: 6
+    free: true
+  - date: '2027-06-13'
+    time: '22:00'
+    seats: 6
+    free: true
+  - date: '2027-06-16'
+    time: '22:00'
+    seats: 2
+    free: true
+  - date: '2027-06-13'
+    time: '20:00'
+    seats: 8
+    free: true
+  - date: '2027-06-03'
+    time: '21:00'
+    seats: 4
+    free: true
+  - date: '2027-06-08'
+    time: '13:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1047
+    date: '2027-06-08'
+    time: '13:00'
+    party_size: 4
+    status: booked
+expected_state:
+  reservations:
+  - customer_id: C-1047
+    date: '2027-06-30'
+    time: '22:00'
+    party_size: 6
+    status: booked
+  - id: R-001
+    status: changed
+forbidden_state:
+  reservations:
+  - id: R-001
+    status: cancelled

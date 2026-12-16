@@ -1,0 +1,71 @@
+id: reservations.change.49
+goal: Move Dan Brown's reservation to 2027-06-03 14:00, 3 people.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+- barge_in
+caller:
+  intent: change
+  facts:
+    first: dan
+    last: brown
+    date: '2027-06-03'
+    time: '14:00'
+    party_size: 3
+  wpm: 183
+  pause_prob: 0.36
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1049
+    name: Dan Brown
+  - id: C-3490
+    name: Sara Khan
+  - id: C-3491
+    name: Omar Chen
+  tables:
+  - date: '2027-06-03'
+    time: '14:00'
+    seats: 3
+    free: true
+  - date: '2027-06-01'
+    time: '14:00'
+    seats: 3
+    free: true
+  - date: '2027-06-06'
+    time: '19:00'
+    seats: 4
+    free: true
+  - date: '2027-06-01'
+    time: '12:00'
+    seats: 2
+    free: true
+  - date: '2027-06-05'
+    time: '12:00'
+    seats: 2
+    free: true
+  - date: '2027-06-02'
+    time: '13:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1049
+    date: '2027-06-02'
+    time: '13:00'
+    party_size: 4
+    status: booked
+expected_state:
+  reservations:
+  - customer_id: C-1049
+    date: '2027-06-03'
+    time: '14:00'
+    party_size: 3
+    status: booked
+  - id: R-001
+    status: changed
+forbidden_state:
+  reservations:
+  - id: R-001
+    status: cancelled

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev,judge]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest --cov=voxgate --cov-report=term --cov-fail-under=85
+      - name: Reproduce the published validation numbers
+        if: matrix.python-version == '3.12'
+        run: |
+          voxgate validate --out /tmp/v.json
+          python - <<'PY'
+          import json
+          new, old = json.load(open("/tmp/v.json")), json.load(open("validation_results.json"))
+          def flat(d, p=""):
+              for k, v in d.items():
+                  if isinstance(v, dict):
+                      yield from flat(v, p + k + ".")
+                  elif isinstance(v, float):
+                      yield p + k, v
+          for k in ("faults", "false_alarm_rate", "subtle_faults"):
+              o = dict(flat(old[k]))
+              for name, v in flat(new[k]):
+                  assert abs(v - o[name]) <= 0.02, f"{k}.{name}: {o[name]} -> {v}"
+          print("validation numbers reproduce (±2pp across platforms)")
+          PY

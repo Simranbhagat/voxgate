@@ -1,0 +1,59 @@
+id: reservations.change.37
+goal: Move Nina Brown's reservation to 2027-06-04 12:00, 6 people.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags: []
+caller:
+  intent: change
+  facts:
+    first: nina
+    last: brown
+    date: '2027-06-04'
+    time: '12:00'
+    party_size: 6
+  wpm: 152
+  pause_prob: 0.43
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1037
+    name: Nina Brown
+  - id: C-3370
+    name: Ali Reid
+  tables:
+  - date: '2027-06-04'
+    time: '12:00'
+    seats: 6
+    free: true
+  - date: '2027-06-02'
+    time: '18:00'
+    seats: 4
+    free: true
+  - date: '2027-06-20'
+    time: '17:00'
+    seats: 2
+    free: true
+  - date: '2027-06-13'
+    time: '22:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1037
+    date: '2027-06-13'
+    time: '22:00'
+    party_size: 2
+    status: booked
+expected_state:
+  reservations:
+  - customer_id: C-1037
+    date: '2027-06-04'
+    time: '12:00'
+    party_size: 6
+    status: booked
+  - id: R-001
+    status: changed
+forbidden_state:
+  reservations:
+  - id: R-001
+    status: cancelled

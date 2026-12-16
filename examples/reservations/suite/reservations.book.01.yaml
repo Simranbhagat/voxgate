@@ -1,0 +1,60 @@
+id: reservations.book.01
+goal: Book a table for 6 for Omar Khan on 2027-06-05 at 18:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+- near_miss_date
+caller:
+  intent: book
+  facts:
+    first: omar
+    last: khan
+    date: '2027-06-05'
+    time: '18:00'
+    party_size: 6
+  wpm: 168
+  pause_prob: 0.35
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1001
+    name: Omar Khan
+  - id: C-2001
+    name: Oscar Khan
+  - id: C-3010
+    name: Maria Li
+  tables:
+  - date: '2027-06-05'
+    time: '18:00'
+    seats: 6
+    free: true
+  - date: '2027-06-06'
+    time: '18:00'
+    seats: 6
+    free: true
+  - date: '2027-06-18'
+    time: '14:00'
+    seats: 2
+    free: true
+  - date: '2027-06-19'
+    time: '17:00'
+    seats: 6
+    free: true
+  - date: '2027-06-04'
+    time: '22:00'
+    seats: 2
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1001
+    date: '2027-06-05'
+    time: '18:00'
+    party_size: 6
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1001
+    date: '2027-06-06'
+    status: booked

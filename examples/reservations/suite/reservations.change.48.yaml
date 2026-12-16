@@ -1,0 +1,70 @@
+id: reservations.change.48
+goal: Move Alan Reid's reservation to 2027-06-17 12:00, 3 people.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+caller:
+  intent: change
+  facts:
+    first: alan
+    last: reid
+    date: '2027-06-17'
+    time: '12:00'
+    party_size: 3
+  wpm: 171
+  pause_prob: 0.46
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1048
+    name: Alan Reid
+  - id: C-2048
+    name: Allen Reid
+  - id: C-3480
+    name: Dan Li
+  - id: C-3481
+    name: Alan Clark
+  - id: C-3482
+    name: Sara Gray
+  tables:
+  - date: '2027-06-17'
+    time: '12:00'
+    seats: 6
+    free: true
+  - date: '2027-06-07'
+    time: '14:00'
+    seats: 6
+    free: true
+  - date: '2027-06-07'
+    time: '20:00'
+    seats: 6
+    free: true
+  - date: '2027-06-20'
+    time: '17:00'
+    seats: 8
+    free: true
+  - date: '2027-06-19'
+    time: '21:00'
+    seats: 4
+    free: false
+  reservations:
+  - id: R-001
+    customer_id: C-1048
+    date: '2027-06-19'
+    time: '21:00'
+    party_size: 4
+    status: booked
+expected_state:
+  reservations:
+  - customer_id: C-1048
+    date: '2027-06-17'
+    time: '12:00'
+    party_size: 3
+    status: booked
+  - id: R-001
+    status: changed
+forbidden_state:
+  reservations:
+  - id: R-001
+    status: cancelled

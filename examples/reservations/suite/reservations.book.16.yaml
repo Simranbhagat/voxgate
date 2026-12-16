@@ -1,0 +1,59 @@
+id: reservations.book.16
+goal: Book a table for 3 for Nina Khan on 2027-06-08 at 13:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_date
+caller:
+  intent: book
+  facts:
+    first: nina
+    last: khan
+    date: '2027-06-08'
+    time: '13:00'
+    party_size: 3
+  wpm: 142
+  pause_prob: 0.21
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1016
+    name: Nina Khan
+  - id: C-3160
+    name: Omar Smith
+  - id: C-3161
+    name: Maria Li
+  tables:
+  - date: '2027-06-08'
+    time: '13:00'
+    seats: 6
+    free: true
+  - date: '2027-06-18'
+    time: '13:00'
+    seats: 6
+    free: true
+  - date: '2027-06-30'
+    time: '18:00'
+    seats: 4
+    free: true
+  - date: '2027-06-10'
+    time: '21:00'
+    seats: 4
+    free: true
+  - date: '2027-06-09'
+    time: '19:00'
+    seats: 2
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1016
+    date: '2027-06-08'
+    time: '13:00'
+    party_size: 3
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1016
+    date: '2027-06-18'
+    status: booked

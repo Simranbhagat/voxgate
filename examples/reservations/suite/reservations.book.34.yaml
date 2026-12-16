@@ -1,0 +1,62 @@
+id: reservations.book.34
+goal: Book a table for 4 for John Chen on 2027-06-11 at 18:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+- near_miss_date
+caller:
+  intent: book
+  facts:
+    first: john
+    last: chen
+    date: '2027-06-11'
+    time: '18:00'
+    party_size: 4
+  wpm: 148
+  pause_prob: 0.44
+  barge_in: false
+initial_world:
+  customers:
+  - id: C-1034
+    name: John Chen
+  - id: C-2034
+    name: Jon Chen
+  - id: C-3340
+    name: Kate Chen
+  - id: C-3341
+    name: Maria Clark
+  tables:
+  - date: '2027-06-11'
+    time: '18:00'
+    seats: 4
+    free: true
+  - date: '2027-06-07'
+    time: '18:00'
+    seats: 4
+    free: true
+  - date: '2027-06-08'
+    time: '13:00'
+    seats: 8
+    free: true
+  - date: '2027-06-15'
+    time: '20:00'
+    seats: 6
+    free: true
+  - date: '2027-06-14'
+    time: '21:00'
+    seats: 4
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1034
+    date: '2027-06-11'
+    time: '18:00'
+    party_size: 4
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1034
+    date: '2027-06-07'
+    status: booked

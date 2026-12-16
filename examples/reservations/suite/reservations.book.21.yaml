@@ -1,0 +1,65 @@
+id: reservations.book.21
+goal: Book a table for 6 for Nina Li on 2027-06-07 at 17:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- near_miss_name
+- near_miss_date
+- barge_in
+caller:
+  intent: book
+  facts:
+    first: nina
+    last: li
+    date: '2027-06-07'
+    time: '17:00'
+    party_size: 6
+  wpm: 143
+  pause_prob: 0.28
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1021
+    name: Nina Li
+  - id: C-2021
+    name: Lena Li
+  - id: C-3210
+    name: John Rao
+  - id: C-3211
+    name: Alan Gray
+  - id: C-3212
+    name: Alan Brown
+  tables:
+  - date: '2027-06-07'
+    time: '17:00'
+    seats: 8
+    free: true
+  - date: '2027-06-11'
+    time: '17:00'
+    seats: 8
+    free: true
+  - date: '2027-06-10'
+    time: '12:00'
+    seats: 4
+    free: true
+  - date: '2027-06-03'
+    time: '14:00'
+    seats: 6
+    free: true
+  - date: '2027-06-09'
+    time: '18:00'
+    seats: 4
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1021
+    date: '2027-06-07'
+    time: '17:00'
+    party_size: 6
+    status: booked
+forbidden_state:
+  reservations:
+  - customer_id: C-1021
+    date: '2027-06-11'
+    status: booked

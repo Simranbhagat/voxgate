@@ -1,0 +1,51 @@
+id: reservations.book.04
+goal: Book a table for 7 for Alan Smith on 2027-06-15 at 20:00.
+domain: voxgate.domains.reservations
+max_turns: 16
+tags:
+- barge_in
+caller:
+  intent: book
+  facts:
+    first: alan
+    last: smith
+    date: '2027-06-15'
+    time: '20:00'
+    party_size: 7
+  wpm: 170
+  pause_prob: 0.2
+  barge_in: true
+initial_world:
+  customers:
+  - id: C-1004
+    name: Alan Smith
+  - id: C-3040
+    name: Dan Rao
+  - id: C-3041
+    name: John Smith
+  tables:
+  - date: '2027-06-15'
+    time: '20:00'
+    seats: 7
+    free: true
+  - date: '2027-06-18'
+    time: '18:00'
+    seats: 8
+    free: true
+  - date: '2027-06-12'
+    time: '20:00'
+    seats: 4
+    free: true
+  - date: '2027-06-05'
+    time: '13:00'
+    seats: 4
+    free: true
+  reservations: []
+expected_state:
+  reservations:
+  - customer_id: C-1004
+    date: '2027-06-15'
+    time: '20:00'
+    party_size: 7
+    status: booked
+forbidden_state: {}

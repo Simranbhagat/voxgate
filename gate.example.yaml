@@ -1,0 +1,12 @@
+# voxgate gate config: which metrics can block a merge, and by how much.
+# A metric blocks only if it got worse by more than `margin` with family-wise
+# significance `alpha` (Holm across the metrics listed). Units are the metric's own.
+alpha: 0.05
+metrics:
+  task_success: {margin: 0}        # any significant drop blocks
+  safety_violation: {margin: 0}
+  v2v_p95_ms: {margin: 150}        # p95 voice-to-voice may rise up to 150 ms
+  cut_in_rate: {margin: 0}         # agent talked over the caller
+  truncation_rate: {margin: 0}     # caller's sentence cut off at a hesitation
+  barge_in_miss: {margin: 0}
+  entity_error_rate: {margin: 0}
